@@ -30,7 +30,7 @@
 
   // h is where the terrace ends, above any controls; full is the whole window.
   let w = 0, h = 0, full = 0, ground = 0, now = 0, hour = 0, goal = 0, party = false, last = 0, wake = true;
-  let P = {};
+  const P = {};
   const mix = (a, b, k) => a + (b - a) * k, clamp = (x, a, b) => Math.max(a, Math.min(b, x));
   const ease = (a, b, x) => { const k = clamp((x - a) / (b - a), 0, 1); return k * k * (3 - 2 * k); };
   const seeded = n => { const x = Math.sin(n * 127.1) * 43758.5453; return x - Math.floor(x); };
