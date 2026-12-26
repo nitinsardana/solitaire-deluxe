@@ -11,7 +11,8 @@
   let game, history, seconds, drag = null, busy = false, lastPlay = { at: -1000, x: 0, y: 0 }, small = null;
   // safe: how many moves deep the last position known to be winnable is (null if none is known).
   let safe = 0, lost = false, idle = 0;
-  let W = 100, H = 140, slotPos = {}, where = [], pendingDraw = null;
+  let W = 100, H = 140, slotPos = {}, pendingDraw = null;
+  const where = [];
   // plan: the rest of a winning line, for hints. combo: cards sent home in quick succession.
   let plan = null, planned = 0, combo = 0, lastHome = 0, delays = null;
 
@@ -543,7 +544,7 @@
   });
 
   /* ---- winning ---- */
-  let record = { won: 0, streak: 0, longest: 0, best: 0, fast: 0 };
+  const record = { won: 0, streak: 0, longest: 0, best: 0, fast: 0 };
   try { const r = JSON.parse(localStorage.getItem(RECORD)); for (const k in record) if (Number.isInteger(r[k]) && r[k] >= 0) record[k] = r[k]; } catch { /* no record yet */ }
   const keepRecord = () => { try { localStorage.setItem(RECORD, JSON.stringify(record)); } catch { /* as above */ } };
 
