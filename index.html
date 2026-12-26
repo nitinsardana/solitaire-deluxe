@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0b2a42">
+<meta name="description" content="Classic Klondike Solitaire on a Riviera terrace. Dawn breaks at the deal and the stars come out when you win.">
+<title>Solitaire Riviera</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230f6f7c'/%3E%3Cellipse cx='16' cy='18' rx='8' ry='10' fill='%23f5b82e'/%3E%3Cpath d='M16 8Q23 1 28 5 24 11 16 8Z' fill='%2348a873'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<canvas id="scene" aria-hidden="true"></canvas>
+<header class="bar">
+  <h1>Solitaire</h1>
+  <dl class="stats">
+    <div><dt>Score</dt><dd id="score">0</dd></div>
+    <div><dt>Time</dt><dd id="time">0:00</dd></div>
+    <div><dt>Moves</dt><dd id="moves">0</dd></div>
+  </dl>
+</header>
+<nav class="dock" aria-label="Game controls">
+  <button id="more" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h9M19 7h1M4 17h1M11 17h9"/><circle cx="16" cy="7" r="2.5"/><circle cx="8" cy="17" r="2.5"/></svg><span>Menu</span></button>
+  <button id="undo" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5 4 9.5 8 14M4.5 9.5H14a5.5 5.5 0 0 1 0 11H9"/></svg><span>Undo</span></button>
+  <button id="hint" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 17.5h6M10 21h4M9 17.5c0-2.5-3-4-3-8a6 6 0 0 1 12 0c0 4-3 5.5-3 8"/></svg><span>Hint</span></button>
+  <button id="new" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="6" width="10" height="14.5" rx="2"/><path d="m9 3.5 9.5 2.3a1.5 1.5 0 0 1 1.1 1.8L17 18"/></svg><span>New game</span></button>
+</nav>
+<main id="board" aria-label="Card table"><div id="player"></div><div id="edge"></div><button id="finish" type="button" hidden>Finish the game</button><button id="sign" type="button" hidden></button></main>
+<canvas id="cascade" hidden></canvas>
+<canvas id="fx" aria-hidden="true"></canvas>
+<p id="status" class="sr" role="status"></p>
+
+<dialog id="menu" aria-labelledby="menu-title">
+  <h2 id="menu-title">Game menu</h2>
+  <div class="row"><span id="draw-label">Cards per draw</span>
+    <div class="pick" role="radiogroup" aria-labelledby="draw-label">
+      <label><input type="radio" name="draw" value="1"><span>One</span></label>
+      <label><input type="radio" name="draw" value="3"><span>Three</span></label>
+    </div></div>
+  <div class="row"><label for="sound">Sound</label><input id="sound" type="checkbox" role="switch"></div>
+  <h3>Your record</h3>
+  <dl class="record">
+    <div><dt>Games won</dt><dd id="r-won">0</dd></div>
+    <div><dt>Win streak</dt><dd id="r-streak">0</dd></div>
+    <div><dt>Longest streak</dt><dd id="r-longest">0</dd></div>
+    <div><dt>Best score</dt><dd id="r-best">None yet</dd></div>
+    <div><dt>Fastest win</dt><dd id="r-fast">None yet</dd></div>
+  </dl>
+  <details>
+    <summary>How to play</summary>
+    <ul>
+      <li><b>Goal:</b> build all four suits from ace to king.</li>
+      <li><b>Columns:</b> build down in alternating colours, such as a red 6 on a black 7. Only a king fills an empty column.</li>
+      <li><b>Moving:</b> tap a card and it goes where it fits. Drag it to choose the spot yourself.</li>
+      <li><b>Deck:</b> tap to turn cards. When it runs out, tap again to go back through.</li>
+      <li><b>No dead ends:</b> every deal can be won. If a wrong turn closes off the win, the player holds up a sign that takes you back.</li>
+      <li><b>Keys:</b> D draws, H hints, U undoes, B leaves a dead end. Tab and Enter play a card.</li>
+    </ul>
+  </details>
+  <form method="dialog"><button class="main">Back to the game</button></form>
+</dialog>
+<dialog id="confirm" aria-labelledby="confirm-title">
+  <h2 id="confirm-title">Leave this game?</h2>
+  <p id="confirm-text"></p>
+  <form method="dialog"><button value="no">Keep playing</button><button value="yes" class="main">Deal new game</button></form>
+</dialog>
+<dialog id="won" aria-labelledby="won-title">
+  <h2 id="won-title">You won!</h2>
+  <p id="won-text"></p>
+  <dl class="record">
+    <div><dt>Score</dt><dd id="w-score"></dd></div>
+    <div><dt>Time</dt><dd id="w-time"></dd></div>
+    <div><dt>Moves</dt><dd id="w-moves"></dd></div>
+    <div><dt>Win streak</dt><dd id="w-streak"></dd></div>
+  </dl>
+  <form method="dialog"><button value="yes" class="main">Deal again</button></form>
+</dialog>
+<script src="font.js"></script>
+<script src="sound.js"></script>
+<script src="scene.js"></script>
+<script src="game.js"></script>
+<script src="solver.js"></script>
+<script src="cards.js"></script>
+<script src="player.js"></script>
+<script src="ui.js"></script>
+</body>
+</html>
